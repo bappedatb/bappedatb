@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - Bappelitbangda Teluk Bintuni</title>
+    <style>
+        /* --- VARIABEL WARNA --- */
+        :root {
+            --bg-color: #F4F1EA;
+            --text-dark: #2C2C2C;
+            --papua-red: #B74B4B;
+            --papua-ochre: #D4A373;
+            --papua-brown: #8D6E63;
+            --papua-dark: #3E2723;
+        }
+
+        /* --- RESET DASAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        p,
+        a,
+        span,
+        .nav-text {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* =========================================
+           PATTERN BACKGROUND PAPUA (BERGRADASI)
+           ========================================= */
+        .background-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image:
+                linear-gradient(135deg, var(--papua-brown) 25%, transparent 25%),
+                linear-gradient(225deg, var(--papua-brown) 25%, transparent 25%),
+                linear-gradient(45deg, var(--papua-brown) 25%, transparent 25%),
+                linear-gradient(315deg, var(--papua-brown) 25%, transparent 25%);
+            background-size: 60px 60px;
+            background-position: 30px 0, 30px 0, 0 0, 0 0;
+            -webkit-mask-image: linear-gradient(to top left, rgba(0, 0, 0, 0.15) 0%, transparent 80%);
+            mask-image: linear-gradient(to top left, rgba(0, 0, 0, 0.15) 0%, transparent 80%);
+            pointer-events: none;
+        }
+
+        /* --- NAVIGASI ATAS (Logo & Teks Instansi) --- */
+        .top-nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 50px;
+            display: flex;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .nav-logo {
+            width: 50px;
+            /* Ukuran logo sedikit disesuaikan agar seimbang dengan 2 baris teks */
+            height: auto;
+            margin-right: 15px;
+        }
+
+        .nav-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--papua-dark);
+            text-transform: uppercase;
+            /* Memastikan semua huruf kapital */
+            text-align: left;
+            /* Rata kiri */
+            line-height: 1.4;
+            /* Jarak antar baris agar rapi */
+        }
+
+        /* --- TATA LETAK UTAMA --- */
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding: 80px 40px 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .left-content {
+            flex: 1;
+            max-width: 50%;
+            padding-right: 40px;
+        }
+
+        .right-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- TIPOGRAFI & KONTEN --- */
+        .main-title {
+            font-size: 2.5rem;
+            line-height: 1.3;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 80%;
+        }
+
+        /* --- TOMBOL (CTA) ROUNDED --- */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--text-dark);
+            color: var(--bg-color);
+            text-decoration: none;
+            padding: 15px 40px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: 1px solid var(--text-dark);
+            border-radius: 50px;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--text-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* --- AREA GAMBAR KARIKATUR (Diperbesar) --- */
+        .image-wrapper {
+            position: relative;
+            width: 600px;
+            /* Lebar gambar diperbesar dari 450px ke 600px */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .image-wrapper img {
+            max-width: 100%;
+            height: auto;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* --- KEYFRAMES ANIMASI --- */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* --- RESPONSIVITAS MOBILE --- */
+        @media screen and (max-width: 850px) {
+            .top-nav {
+                padding: 15px 20px;
+                justify-content: flex-start;
+                /* Tetap rata kiri di HP */
+            }
+
+            .nav-text {
+                font-size: 0.75rem;
+            }
+
+            .container {
+                flex-direction: column;
+                padding: 100px 20px 40px 20px;
+                text-align: center;
+            }
+
+            .left-content {
+                max-width: 100%;
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+
+            .subtitle {
+                max-width: 100%;
+                margin: 0 auto 30px auto;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .image-wrapper {
+                width: 350px;
+                /* Menyesuaikan besaran gambar di layar HP */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-pattern"></div>
+
+    <header class="top-nav">
+        <img src="logo.png" alt="Logo Kabupaten Teluk Bintuni" class="nav-logo">
+        <div class="nav-text">
+            PEMERINTAH KABUPATEN<br>
+            TELUK BINTUNI
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="left-content">
+            <h1 class="main-title">Badan Perencanaan Pembangunan, Penelitian dan Pengembangan Daerah</h1>
+            <p class="subtitle">"Berikan masukan anda untuk pembangunan Teluk Bintuni yang SERASI."</p>
+            <a href="https://forms.gle/LINK_FORM_ANDA" target="_blank" class="cta-button">Berikan Usulan</a>
+        </div>
+
+        <div class="right-content">
+            <div class="image-wrapper">
+                <img src="people.png" alt="Karikatur Masyarakat Bergandengan Tangan">
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
